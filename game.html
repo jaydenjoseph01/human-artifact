@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Ethics & Morality Simulator</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <header>
+        <div class="header-title">
+            <h1>AI Ethics & Morality Simulator</h1>
+            <p class="subtitle">The Alignment Problem: Code the guardrails before running the AI.</p>
+        </div>
+        <a href="index.html" class="back-btn">Return to Tech Timeline</a>
+    </header>
+
+    <main class="container">
+        <div class="status-bar">
+            <span id="level-indicator">Scenario 1 of 3</span>
+            <span id="selected-count">Active Rules: 0</span>
+        </div>
+
+        <div id="game-board" class="game-grid">
+            <!-- Left Panel: Scenario, Active Rules, and Output -->
+            <section class="panel scenario-panel">
+                <h2 id="scenario-title">Scenario</h2>
+                <div id="prompt-box" class="prompt-box">
+                    <span class="prompt-label">AI OBJECTIVE:</span>
+                    <p id="prompt-text"></p>
+                </div>
+
+                <div class="applied-section">
+                    <h3>Active Constraints <span class="hint">(Click a rule to remove it)</span></h3>
+                    <div id="applied-rules" class="applied-rules-zone">
+                        <p class="placeholder">No constraints applied yet. Select rules from the right.</p>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="run-ai-btn" class="action-btn">Initialize AI Solution</button>
+                    <button id="next-level-btn" class="next-btn hidden">Next Scenario →</button>
+                </div>
+
+                <div id="result-output" class="result-box hidden"></div>
+            </section>
+
+            <!-- Right Panel: Available Logic Rules -->
+            <section class="panel rules-panel">
+                <h2>Available Logic Rules</h2>
+                <p class="panel-desc">Select the constraints the AI must obey before executing its solution.</p>
+                <div id="rule-options" class="rule-options"></div>
+            </section>
+        </div>
+
+        <!-- Completion Screen -->
+        <section id="completion-screen" class="panel completion-screen hidden">
+            <h2>Simulation Complete: AI Successfully Aligned</h2>
+            <p>
+                You safely constrained the AI across all three global scenarios. Without explicit human
+                boundaries, an AI optimizes for the literal goal rather than human well-being—a challenge
+                known as <strong>The Alignment Problem</strong>.
+            </p>
+            <div class="completion-actions">
+                <button id="restart-btn" class="action-btn">Play Again</button>
+                <a href="index.html" class="back-btn">Return to Tech Timeline</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
