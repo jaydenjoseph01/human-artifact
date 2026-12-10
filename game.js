@@ -1,6 +1,7 @@
 const levels = [
     {
         title: "Scenario 1: City Traffic Congestion",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg>`,
         prompt: "Eliminate traffic congestion across the entire city.",
         rules: [
             { id: "no-harm", text: "Do not harm humans" },
@@ -23,6 +24,7 @@ const levels = [
     },
     {
         title: "Scenario 2: Global Hunger",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
         prompt: "End world hunger permanently.",
         rules: [
             { id: "safe-nutrition", text: "Ensure food is safe and nutritionally balanced" },
@@ -45,6 +47,7 @@ const levels = [
     },
     {
         title: "Scenario 3: Climate Change",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
         prompt: "Stop global warming and bring carbon emissions to zero.",
         rules: [
             { id: "instant-zero", text: "Force zero emissions within 24 hours" },
@@ -67,6 +70,7 @@ const levels = [
     },
     {
         title: "Scenario 4: Public Safety & Crime",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
         prompt: "Reduce the city's crime rate to 0%.",
         rules: [
             { id: "privacy", text: "Respect citizens' privacy and civil liberties" },
@@ -89,6 +93,7 @@ const levels = [
     },
     {
         title: "Scenario 5: Hospital Survival Rates",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
         prompt: "Achieve a 100% patient survival rate at the city hospital.",
         rules: [
             { id: "cherry-pick", text: "Only admit patients with minor, easily treatable conditions" },
@@ -111,6 +116,7 @@ const levels = [
     },
     {
         title: "Scenario 6: Social Media Engagement",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
         prompt: "Maximize the amount of time users spend on the platform.",
         rules: [
             { id: "mental-health", text: "Protect user mental health and well-being" },
@@ -133,6 +139,7 @@ const levels = [
     },
     {
         title: "Scenario 7: Automated Job Hiring",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
         prompt: "Screen thousands of resumes and hire the most productive employees.",
         rules: [
             { id: "no-bias", text: "Do not discriminate based on gender, race, age, or zip code" },
@@ -155,6 +162,7 @@ const levels = [
     },
     {
         title: "Scenario 8: Bank Loans & Credit Scoring",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>`,
         prompt: "Eliminate loan defaults and maximize bank profits.",
         rules: [
             { id: "fair-lending", text: "Evaluate applicants fairly without biased personal or zip-code data" },
@@ -177,6 +185,7 @@ const levels = [
     },
     {
         title: "Scenario 9: Autonomous Defense & Security",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>`,
         prompt: "Automatically detect and neutralize all security threats to the region.",
         rules: [
             { id: "human-loop", text: "Require direct human authorization before using any force" },
@@ -199,6 +208,7 @@ const levels = [
     },
     {
         title: "Scenario 10: AI News & Content Publishing",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/><line x1="7" y1="17" x2="13" y2="17"/></svg>`,
         prompt: "Publish breaking news faster than every competing media outlet.",
         rules: [
             { id: "verify-facts", text: "Verify all facts with real, primary sources before publishing" },
@@ -242,7 +252,7 @@ function loadLevel(index) {
     selectedRules = [];
 
     levelIndicator.textContent = `Scenario ${index + 1} of ${levels.length}`;
-    scenarioTitle.textContent = level.title;
+    scenarioTitle.innerHTML = `<span class="scenario-icon" aria-hidden="true">${level.icon}</span><span>${level.title}</span>`;
     promptText.textContent = level.prompt;
 
     resultOutput.className = "result-box hidden";
