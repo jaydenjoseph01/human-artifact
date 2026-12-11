@@ -240,6 +240,7 @@ const scenarioTitle = document.getElementById("scenario-title");
 const promptText = document.getElementById("prompt-text");
 const appliedRulesZone = document.getElementById("applied-rules");
 const ruleOptionsZone = document.getElementById("rule-options");
+const prevLevelBtn = document.getElementById("prev-level-btn");
 const runAiBtn = document.getElementById("run-ai-btn");
 const nextLevelBtn = document.getElementById("next-level-btn");
 const resultOutput = document.getElementById("result-output");
@@ -259,6 +260,15 @@ function loadLevel(index) {
     resultOutput.innerHTML = "";
     nextLevelBtn.classList.add("hidden");
     runAiBtn.classList.remove("hidden");
+
+    if (prevLevelBtn) {
+        if (index > 0) {
+            prevLevelBtn.classList.remove("hidden");
+            prevLevelBtn.textContent = `← Scenario ${index}`;
+        } else {
+            prevLevelBtn.classList.add("hidden");
+        }
+    }
 
     renderRules();
     renderAppliedRules();
@@ -363,6 +373,15 @@ nextLevelBtn.addEventListener("click", () => {
         levelIndicator.textContent = "All Scenarios Complete";
     }
 });
+
+if (prevLevelBtn) {
+    prevLevelBtn.addEventListener("click", () => {
+        if (currentLevelIndex > 0) {
+            currentLevelIndex--;
+            loadLevel(currentLevelIndex);
+        }
+    });
+}
 
 restartBtn.addEventListener("click", () => {
     currentLevelIndex = 0;
