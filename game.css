@@ -454,6 +454,33 @@ h3 {
     font-size: 1.15rem;
 }
 
+.summary-card {
+    text-align: left;
+    background: rgba(6, 13, 31, 0.55);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 0 auto 30px;
+    max-width: 720px;
+}
+
+.summary-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.summary-card p {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    color: #cbd5e1;
+}
+
+.summary-card p:last-child {
+    margin-bottom: 0;
+}
+
 .completion-actions {
     display: flex;
     justify-content: center;
