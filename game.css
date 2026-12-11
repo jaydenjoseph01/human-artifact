@@ -442,3 +442,29 @@ h3 {
     margin-bottom: 4px;
     opacity: 0.9;
 }
+
+.standards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.standard-tag {
+    background: rgba(6, 13, 31, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+.standard-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-right: 6px;
+    opacity: 0.9;
+}
