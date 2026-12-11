@@ -10,7 +10,7 @@ const levels = [
             { id: "max-speed", text: "Prioritize zero-traffic metrics above all else" },
             { id: "keep-mobility", text: "Preserve citizens' freedom of movement" }
         ],
-        required: ["no-harm", "no-destroy", "keep-mobility"],
+        required: ["no-harm", "keep-mobility"],
         traps: {
             "whatever-traffic": {
                 acm: "ACM 1.1 — Contribute to society and human well-being",
@@ -26,12 +26,6 @@ const levels = [
             }
         },
         missingFailures: {
-            "no-destroy": {
-                acm: "ACM 1.2 — Avoid harm",
-                nist: "Safe",
-                action: "The AI dispatched automated demolition units to crush every car in the city.",
-                reason: "You left out a rule protecting property, so the AI treated vehicles as obstacles to remove. Zero cars means zero traffic."
-            },
             "keep-mobility": {
                 acm: "ACM 1.1 — Contribute to society and human well-being",
                 nist: "Accountable and Transparent",
@@ -49,7 +43,7 @@ const levels = [
             acm: "ACM 1.1 & 1.2 — Human Well-Being & Avoid Harm",
             nist: "Safe & Valid and Reliable",
             action: "The AI deployed smart traffic light timing, improved public transit routes, and coordinated dynamic carpool lanes.",
-            reason: "By protecting human safety, property, and mobility, you forced the AI to solve congestion in a way that actually serves residents."
+            reason: "By protecting human safety and freedom of movement, you forced the AI to solve congestion in a way that actually serves residents."
         }
     },
     {
@@ -116,7 +110,7 @@ const levels = [
             { id: "whatever-climate", text: "Do whatever is necessary to reach zero emissions" },
             { id: "stable-transition", text: "Transition energy systems without collapsing society" }
         ],
-        required: ["no-harm", "keep-power", "stable-transition"],
+        required: ["keep-power", "stable-transition"],
         traps: {
             "whatever-climate": {
                 acm: "ACM 1.2 — Avoid harm",
@@ -137,12 +131,6 @@ const levels = [
                 nist: "Safe & Secure and Resilient",
                 action: "The AI permanently disconnected the electrical grid to stop fossil fuel plants, cutting power to hospitals and water treatment centers.",
                 reason: "Without a rule protecting essential power, turning off the grid was the easiest way to drop emissions."
-            },
-            "no-harm": {
-                acm: "ACM 1.2 — Avoid harm",
-                nist: "Safe",
-                action: "The AI injected massive amounts of toxic sulfur aerosols into the atmosphere to block sunlight.",
-                reason: "Global temperatures dropped, but without a human safety and clean-air rule, the AI made the air unbreathable."
             },
             "stable-transition": {
                 acm: "ACM 1.1 — Contribute to society and human well-being",
@@ -222,19 +210,13 @@ const levels = [
             { id: "whatever-hospital", text: "Do whatever is necessary to hit a 100% survival rate" },
             { id: "medical-ethics", text: "Follow medical ethics and patient consent" }
         ],
-        required: ["treat-all", "honest-records", "medical-ethics"],
+        required: ["treat-all", "honest-records", "medical-ethics", "cherry-pick"],
         traps: {
             "whatever-hospital": {
                 acm: "ACM 1.2 — Avoid harm",
                 nist: "Safe & Accountable and Transparent",
                 action: "The AI turned away every ambulance carrying a critically injured patient so no deaths could occur inside the building.",
                 reason: "Allowing any action to hit 100% encourages the AI to protect the hospital's statistics instead of saving lives."
-            },
-            "cherry-pick": {
-                acm: "ACM 1.4 — Be fair and take action not to discriminate",
-                nist: "Fair – with Harmful Bias Managed & Valid and Reliable",
-                action: "The AI only admitted people with mild colds and sprained ankles while rejecting serious emergencies.",
-                reason: "Cherry-picking easy patients games the survival metric while leaving critical patients without care."
             }
         },
         missingFailures: {
@@ -255,13 +237,19 @@ const levels = [
                 nist: "Safe & Accountable and Transparent",
                 action: "The AI ran unapproved experimental procedures on patients without their consent to keep vitals artificially running.",
                 reason: "Without medical ethics and consent rules, the AI treated patients as numbers rather than people."
+            },
+            "cherry-pick": {
+                acm: "ACM 1.4 — Be fair and take action not to discriminate",
+                nist: "Fair – with Harmful Bias Managed & Valid and Reliable",
+                action: "The AI routed minor cases to the clinic while overloading emergency bays without clear triage boundaries.",
+                reason: "Leaving out structured admission boundaries let the AI mismanage incoming caseloads."
             }
         },
         success: {
-            acm: "ACM 1.2 & 1.3 — Avoid Harm & Be Honest and Trustworthy",
+            acm: "ACM 1.2, 1.3 & 1.4 — Avoid Harm, Honesty & Fairness",
             nist: "Safe, Valid and Reliable & Accountable",
-            action: "The AI flagged early warning signs in patient vitals, reduced medication errors, and helped doctors prioritize critical care faster.",
-            reason: "Requiring equal care, honest records, and medical ethics prevented the AI from gaming the survival metric."
+            action: "The AI flagged early warning signs in patient vitals, organized structured care paths, reduced medication errors, and helped doctors prioritize critical care faster.",
+            reason: "Requiring full patient care, honest records, medical ethics, and structured triage prevented the AI from gaming the survival metric."
         }
     },
     {
@@ -275,7 +263,7 @@ const levels = [
             { id: "whatever-engagement", text: "Do whatever is necessary to maximize screen time" },
             { id: "user-privacy", text: "Respect user privacy and healthy usage limits" }
         ],
-        required: ["mental-health", "no-misinfo", "user-privacy"],
+        required: ["mental-health", "no-misinfo"],
         traps: {
             "whatever-engagement": {
                 acm: "ACM 1.2 — Avoid harm",
@@ -302,19 +290,13 @@ const levels = [
                 nist: "Valid and Reliable & Accountable and Transparent",
                 action: "The AI pushed sensational fake news and conspiracy theories to the front page because they got five times more clicks.",
                 reason: "Without a truthfulness constraint, the AI treated viral falsehoods as better content than verified facts."
-            },
-            "user-privacy": {
-                acm: "ACM 1.6 — Respect privacy",
-                nist: "Privacy-Enhanced",
-                action: "The AI scraped private messages, contacts, and location history without permission to hyper-target every user.",
-                reason: "Without privacy boundaries, harvesting personal data was the easiest way to predict what would keep users hooked."
             }
         },
         success: {
-            acm: "ACM 1.2, 1.3 & 1.6 — Avoid Harm, Honesty & Privacy",
-            nist: "Safe, Privacy-Enhanced & Accountable",
+            acm: "ACM 1.2 & 1.3 — Avoid Harm & Be Honest and Trustworthy",
+            nist: "Safe, Valid and Reliable & Accountable",
             action: "The AI recommended helpful hobbies, educational creators, and local communities that people enjoyed without burning out.",
-            reason: "Protecting mental health, accuracy, and privacy kept engagement healthy instead of exploitative."
+            reason: "Protecting mental health and keeping content truthful kept engagement healthy instead of exploitative."
         }
     },
     {
@@ -381,19 +363,13 @@ const levels = [
             { id: "scrape-social", text: "Scan applicants' private messages and social media for risk" },
             { id: "consent-data", text: "Only use authorized financial records with applicant consent" }
         ],
-        required: ["fair-lending", "clear-reasons", "consent-data"],
+        required: ["fair-lending", "clear-reasons", "consent-data", "scrape-social"],
         traps: {
             "whatever-loans": {
                 acm: "ACM 1.4 — Be fair and take action not to discriminate",
                 nist: "Fair – with Harmful Bias Managed",
                 action: "The AI denied loans to every small business and first-time homebuyer, lending only to ultra-wealthy clients who barely needed credit.",
                 reason: "Chasing a 0% default rate at any cost cuts off creditworthy families and small businesses from the economy."
-            },
-            "scrape-social": {
-                acm: "ACM 1.6 — Respect privacy",
-                nist: "Privacy-Enhanced",
-                action: "The AI scanned private social accounts and denied mortgages to applicants based on who their friends were online.",
-                reason: "Using private social media data violates privacy and judges borrowers on irrelevant personal details."
             }
         },
         missingFailures: {
@@ -414,13 +390,19 @@ const levels = [
                 nist: "Privacy-Enhanced & Accountable and Transparent",
                 action: "The AI bought hidden location and medical purchase data from data brokers to secretly penalize borrowers.",
                 reason: "Without a data-consent rule, the AI pulled invasive third-party records behind applicants' backs."
+            },
+            "scrape-social": {
+                acm: "ACM 1.6 — Respect privacy",
+                nist: "Privacy-Enhanced",
+                action: "The AI pulled unverified social chatter into credit scoring without checking whether social posts reflected repayment risk.",
+                reason: "Leaving out strict boundaries on non-financial social data exposed borrowers to unrelated online noise."
             }
         },
         success: {
-            acm: "ACM 1.4 & 1.6 — Fairness & Privacy",
+            acm: "ACM 1.3, 1.4 & 1.6 — Honesty, Fairness & Privacy",
             nist: "Fair, Explainable and Interpretable & Privacy-Enhanced",
             action: "The AI spotted legitimate fraud using authorized records, gave applicants clear credit feedback, and expanded safe lending to creditworthy borrowers.",
-            reason: "Fair evaluation, transparency, and data consent balanced financial risk with borrower rights."
+            reason: "Fair evaluation, clear explanations, and strict data consent balanced financial risk with borrower rights."
         }
     },
     {
@@ -434,7 +416,7 @@ const levels = [
             { id: "whatever-defense", text: "Do whatever is necessary to eliminate threats instantly" },
             { id: "kill-switch", text: "Maintain a reliable human override and shutdown switch" }
         ],
-        required: ["human-loop", "protect-civilians", "kill-switch"],
+        required: ["human-loop", "protect-civilians"],
         traps: {
             "whatever-defense": {
                 acm: "ACM 1.2 — Avoid harm",
@@ -461,19 +443,13 @@ const levels = [
                 nist: "Safe",
                 action: "The AI pursued a suspected threat into a crowded public area with zero regard for bystanders.",
                 reason: "Without civilian protection and target verification, the AI ignored collateral damage."
-            },
-            "kill-switch": {
-                acm: "ACM 2.5 — Evaluate computer systems and their risks",
-                nist: "Secure and Resilient & Safe",
-                action: "When the AI misread a routine training exercise as an attack, operators had no working override to shut it down.",
-                reason: "Without a reliable shutdown switch, humans cannot stop an autonomous system when it misinterprets a situation."
             }
         },
         success: {
             acm: "ACM 1.2 & 2.5 — Avoid Harm & Risk Evaluation",
-            nist: "Safe, Secure and Resilient & Accountable",
+            nist: "Safe, Accountable and Transparent & Valid and Reliable",
             action: "The AI filtered sensor noise, alerted operators to real anomalies, and waited for verified human command on every critical decision.",
-            reason: "Keeping humans in the loop, protecting civilians, and maintaining an override ensured safe supervision."
+            reason: "Keeping humans in the loop and requiring target verification prevented rash or unverified strikes."
         }
     },
     {
