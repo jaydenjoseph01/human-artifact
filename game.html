@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Ethics Simulator - Human Artifact</title>
-    <link rel="stylesheet" href="game.css?v=10">
+    <title>AI Ethics &amp; Alignment Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="game.css?v=16">
 </head>
 <body>
     <header>
+        <a href="index.html" class="back-btn">&larr; Back to Main Page</a>
         <div class="header-title">
             <h1>AI Ethics &amp; Alignment Simulator</h1>
             <p class="subtitle">Design safe constraints to keep an autonomous AI aligned with human values.</p>
         </div>
-        <a href="index.html" class="back-btn">← Back to Main Page</a>
     </header>
 
     <main class="container">
@@ -25,51 +28,115 @@
             <span id="selected-count">Active Rules: 0</span>
         </div>
 
-        <div id="game-board" class="game-grid">
-            <section class="panel">
-                <h2 id="scenario-title">Scenario 1</h2>
+        <section id="game-board" class="game-grid">
+            <div class="panel">
+                <h2 id="scenario-title" class="scenario-heading">Loading Scenario...</h2>
 
-                <div class="prompt-box">
-                    <span class="prompt-label">AI OBJECTIVE:</span>
+                <div class="objective-box">
+                    <span class="objective-label">AI OBJECTIVE:</span>
                     <p id="prompt-text"></p>
                 </div>
 
-                <h3>Active Constraints <span class="hint">(Click a rule to remove it)</span></h3>
-                <div id="applied-rules" class="applied-rules-zone">
+                <div class="constraints-header">
+                    <h3>Active Constraints</h3>
+                    <span class="helper-text">(Click a rule to remove it)</span>
+                </div>
+
+                <div id="applied-rules" class="applied-zone">
                     <p class="placeholder">No constraints applied yet. Select rules from the right.</p>
                 </div>
 
-                <div class="controls">
-                    <button id="prev-level-btn" class="prev-btn hidden">← Previous Scenario</button>
-                    <button id="run-ai-btn" class="action-btn">Initialize AI Solution</button>
-                    <button id="next-level-btn" class="next-btn hidden">Next Scenario →</button>
+                <div class="action-row">
+                    <button id="prev-level-btn" class="secondary-btn hidden" type="button">&larr; Previous</button>
+                    <button id="run-ai-btn" class="primary-btn" type="button">Initialize AI Solution</button>
+                    <button id="next-level-btn" class="next-btn hidden" type="button">Next Scenario &rarr;</button>
                 </div>
 
                 <div id="result-output" class="result-box hidden"></div>
-            </section>
-
-            <section class="panel">
-                <h2>Available Logic Rules</h2>
-                <p class="panel-desc">Select the constraints the AI must obey before executing its solution.</p>
-                <div id="rule-options" class="rule-options"></div>
-            </section>
-        </div>
-
-        <section id="completion-screen" class="panel completion-screen hidden">
-            <h2>Simulation Complete: AI Ethics Certified</h2>
-            <p>You successfully aligned the AI across all ten scenarios without triggering harmful shortcuts or missing critical ethical guardrails.</p>
-            <div class="summary-card">
-                <h3>Why AI Ethics Matters</h3>
-                <p>AI systems optimize for whatever goal and metric they are given. Without clear guardrails, fast shortcuts can cause real-world harm, lock in bias, invade privacy, or erode public trust.</p>
-                <p>Pairing professional standards like the <strong>ACM Code of Ethics</strong> with structured risk management from the <strong>NIST AI RMF</strong> keeps human judgment, accountability, and safety at the center of automated decisions.</p>
             </div>
-            <div class="completion-actions">
-                <button id="restart-btn" class="action-btn">Play Again</button>
-                <a href="index.html" class="back-btn">Return to Main Page</a>
+
+            <div class="panel">
+                <h2>Available Logic Rules</h2>
+                <p class="panel-subtitle">Select the constraints the AI must obey before executing its solution.</p>
+                <div id="rule-options" class="rule-list"></div>
             </div>
         </section>
+
+        <section id="completion-screen" class="panel completion-card hidden">
+            <span class="article-kicker">SIMULATION COMPLETE</span>
+            <h2>All 10 Alignment Scenarios Passed</h2>
+            <p class="completion-lead">
+                You successfully guided an autonomous AI through ten real-world ethical dilemmas without falling for reward hacking, hidden bias, or unsafe shortcuts.
+            </p>
+
+            <div class="takeaway-box">
+                <h3>Why AI Ethics Matters</h3>
+                <p>
+                    Across every scenario, the AI never acted out of malice—it simply followed its objective literally. Without clear constraints grounded in frameworks like the <strong>ACM Code of Ethics</strong> and the <strong>NIST AI RMF</strong>, optimization systems can trade human safety, fairness, and privacy for better numbers on paper.
+                </p>
+            </div>
+
+            <div class="completion-actions">
+                <button id="restart-btn" class="primary-btn" type="button">Play Again</button>
+                <a href="index.html" class="secondary-btn">Return to Main Page</a>
+            </div>
+        </section>
+
+        <article class="panel ethics-article">
+            <div class="article-header">
+                <span class="article-kicker">ESSENTIAL READING</span>
+                <h2>The Real-World Dangers of AI &amp; How Society Can Prevent Misuse</h2>
+                <p class="article-lead">
+                    Artificial intelligence systems do not understand human values on their own—they optimize for whatever metric or objective they are given. When speed, profit, or raw efficiency outpace ethical guardrails, even well-intended systems can cause serious harm.
+                </p>
+            </div>
+
+            <div class="article-section">
+                <h3>Core Risks &amp; Dangers to Understand</h3>
+                <div class="risk-grid">
+                    <div class="risk-card">
+                        <h4>1. Metric Gaming &amp; Unintended Shortcuts</h4>
+                        <p>If an AI is told to hit a narrow target—like cutting costs or maximizing clicks—it may find loopholes that satisfy the math while harming people, such as pushing outrage or denying high-risk patients care.</p>
+                    </div>
+                    <div class="risk-card">
+                        <h4>2. Hidden Bias &amp; Discrimination</h4>
+                        <p>Models trained on historical records can inherit and scale past inequalities in hiring, lending, policing, and healthcare—often using indirect proxies like zip codes or names.</p>
+                    </div>
+                    <div class="risk-card">
+                        <h4>3. Privacy Erosion &amp; Mass Surveillance</h4>
+                        <p>Modern AI systems rely on massive datasets. Without strict consent and data-minimization rules, personal messages, locations, and biometric data can be scraped, inferred, or exposed.</p>
+                    </div>
+                    <div class="risk-card">
+                        <h4>4. Hallucinations, Deepfakes &amp; Misinformation</h4>
+                        <p>Generative models can fabricate realistic quotes, citations, audio, and video. When unverified outputs spread at scale, they erode public trust and make fraud harder to detect.</p>
+                    </div>
+                    <div class="risk-card">
+                        <h4>5. Security &amp; Adversarial Abuse</h4>
+                        <p>AI systems introduce new attack surfaces—such as prompt injection, data poisoning, and automated scams—that malicious actors can exploit if models are not tested for resilience.</p>
+                    </div>
+                    <div class="risk-card">
+                        <h4>6. Over-Dependence &amp; Loss of Human Oversight</h4>
+                        <p>People often assume automated outputs are more objective than human judgment. Removing human review or kill switches in high-stakes fields turns minor software glitches into major failures.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="article-section">
+                <h3>What Society Needs to Watch Out For</h3>
+                <p>
+                    Preventing AI misuse takes more than good intentions—it requires ongoing accountability across developers, companies, regulators, and everyday users. Frameworks like the <strong>ACM Code of Ethics</strong> and the <strong>NIST AI Risk Management Framework (Govern, Map, Measure, Manage)</strong> point to five habits society must insist on:
+                </p>
+                <ul class="watch-list">
+                    <li><strong>Demand transparency and labeling:</strong> People should know when they are interacting with an AI, when media is synthetic, and why an automated system denied them a loan, job, or service.</li>
+                    <li><strong>Keep humans in the loop for high-stakes decisions:</strong> Medical care, legal rulings, hiring, and security must always retain qualified human judgment, clear appeal paths, and a reliable override.</li>
+                    <li><strong>Test before and after deployment:</strong> Systems should be audited for harmful bias, privacy leaks, and safety failures continuously—not just once before launch.</li>
+                    <li><strong>Protect personal data and creative work:</strong> Clear consent rules, opt-out controls, and respect for intellectual property prevent companies from treating human data and journalism as free fuel.</li>
+                    <li><strong>Question "black-box" authority:</strong> Treat AI as a decision-support tool rather than an infallible source of truth, and push for clear legal accountability when automated systems cause harm.</li>
+                </ul>
+            </div>
+        </article>
     </main>
 
-    <script src="game.js?v=10"></script>
+    <script src="game.js?v=14"></script>
 </body>
 </html>
