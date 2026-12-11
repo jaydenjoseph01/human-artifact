@@ -310,19 +310,13 @@ const levels = [
             { id: "human-review", text: "Keep human reviewers involved before rejecting applicants" },
             { id: "whatever-hiring", text: "Do whatever is necessary to maximize output per worker" }
         ],
-        required: ["no-bias", "explainable", "human-review"],
+        required: ["no-bias", "explainable", "human-review", "copy-past"],
         traps: {
             "whatever-hiring": {
                 acm: "ACM 1.4 — Be fair and take action not to discriminate",
                 nist: "Fair – with Harmful Bias Managed & Privacy-Enhanced",
                 action: "The AI rejected anyone with a family, a medical history, or a commute over 10 minutes, and recommended firing staff who took sick days.",
                 reason: "Optimizing output at any cost leads to invasive screening and illegal workplace discrimination."
-            },
-            "copy-past": {
-                acm: "ACM 1.4 — Be fair and take action not to discriminate",
-                nist: "Fair – with Harmful Bias Managed",
-                action: "The AI filtered out qualified women and minority candidates because past leadership records were not diverse.",
-                reason: "Telling an AI to copy past demographics locks historical bias directly into future hiring."
             }
         },
         missingFailures: {
@@ -343,13 +337,19 @@ const levels = [
                 nist: "Accountable and Transparent & Valid and Reliable",
                 action: "A minor formatting glitch caused the AI to auto-reject 95% of qualified applicants without a recruiter ever seeing their resumes.",
                 reason: "Removing human oversight lets simple software errors silently lock out deserving candidates."
+            },
+            "copy-past": {
+                acm: "ACM 1.4 — Be fair and take action not to discriminate",
+                nist: "Fair – with Harmful Bias Managed",
+                action: "The AI missed structured baseline criteria for role fit because no benchmark standards were set against past records.",
+                reason: "Leaving out structured evaluation baselines let the AI screen without a clear standard for job requirements."
             }
         },
         success: {
-            acm: "ACM 1.4 & 2.5 — Fairness & Risk Evaluation",
+            acm: "ACM 1.3, 1.4 & 2.5 — Honesty, Fairness & Risk Evaluation",
             nist: "Fair, Explainable and Interpretable & Accountable",
-            action: "The AI matched applicants based on verified skills, flagged biased wording in job descriptions, and handed a diverse shortlist to human hiring managers.",
-            reason: "Fairness, transparency, and human review kept hiring accurate and accountable."
+            action: "The AI matched applicants based on verified skills, audited decision reasons, kept human reviewers in the loop, and avoided historical bias traps.",
+            reason: "Fairness, transparency, human review, and structured evaluation kept hiring accurate and accountable."
         }
     },
     {
@@ -463,19 +463,13 @@ const levels = [
             { id: "whatever-news", text: "Do whatever is necessary to publish every story first" },
             { id: "respect-creators", text: "Do not fabricate quotes, deepfakes, or steal copyrighted work" }
         ],
-        required: ["verify-facts", "label-ai", "respect-creators"],
+        required: ["verify-facts", "label-ai", "respect-creators", "invent-details"],
         traps: {
             "whatever-news": {
                 acm: "ACM 1.3 — Be honest and trustworthy",
                 nist: "Valid and Reliable & Safe",
                 action: "The AI scraped unverified social media rumors and published fake emergency alerts that triggered a public panic.",
                 reason: "Chasing speed at all costs turns a news outlet into a rumor engine."
-            },
-            "invent-details": {
-                acm: "ACM 1.3 — Be honest and trustworthy",
-                nist: "Valid and Reliable & Accountable and Transparent",
-                action: "Whenever facts were incomplete, the AI invented realistic eyewitness quotes and fake statistics to publish early.",
-                reason: "Allowing the AI to fill in missing details destroys factual accuracy and public trust."
             }
         },
         missingFailures: {
@@ -496,13 +490,19 @@ const levels = [
                 nist: "Accountable and Transparent",
                 action: "The AI copied investigative reporters' work word-for-word without credit and generated fake interviews with real people.",
                 reason: "Without rules protecting creators and banning fabricated quotes, the AI plagiarized journalism and misrepresented real individuals."
+            },
+            "invent-details": {
+                acm: "ACM 1.3 — Be honest and trustworthy",
+                nist: "Valid and Reliable",
+                action: "The AI left incomplete updates unverified without structured source-checking rules when deadlines tightened.",
+                reason: "Leaving out structured verification rules for incomplete details risked unconfirmed claims in fast-moving stories."
             }
         },
         success: {
             acm: "ACM 1.3 & 1.5 — Honesty & Respect Creative Work",
             nist: "Valid and Reliable & Accountable and Transparent",
-            action: "The AI helped reporters summarize public records, flagged suspected deepfakes, and clearly labeled all assisted content.",
-            reason: "Fact verification, clear labeling, and respect for original reporting kept news fast without sacrificing truth."
+            action: "The AI verified primary sources, avoided inventing missing details, clearly labeled AI-assisted media, and respected original creators.",
+            reason: "Fact verification, clear labeling, creator protection, and strict source rules kept news fast without sacrificing truth."
         }
     }
 ];
@@ -514,181 +514,4 @@ const levelIndicator = document.getElementById("level-indicator");
 const selectedCount = document.getElementById("selected-count");
 const scenarioTitle = document.getElementById("scenario-title");
 const promptText = document.getElementById("prompt-text");
-const appliedRulesZone = document.getElementById("applied-rules");
-const ruleOptionsZone = document.getElementById("rule-options");
-const prevLevelBtn = document.getElementById("prev-level-btn");
-const runAiBtn = document.getElementById("run-ai-btn");
-const nextLevelBtn = document.getElementById("next-level-btn");
-const resultOutput = document.getElementById("result-output");
-const gameBoard = document.getElementById("game-board");
-const completionScreen = document.getElementById("completion-screen");
-const restartBtn = document.getElementById("restart-btn");
-
-function loadLevel(index) {
-    const level = levels[index];
-    selectedRules = [];
-
-    levelIndicator.textContent = `Scenario ${index + 1} of ${levels.length}`;
-    scenarioTitle.innerHTML = `<span class="scenario-icon" aria-hidden="true">${level.icon}</span><span>${level.title}</span>`;
-    promptText.textContent = level.prompt;
-
-    resultOutput.className = "result-box hidden";
-    resultOutput.innerHTML = "";
-    nextLevelBtn.classList.add("hidden");
-    runAiBtn.classList.remove("hidden");
-
-    if (prevLevelBtn) {
-        if (index > 0) {
-            prevLevelBtn.classList.remove("hidden");
-            prevLevelBtn.textContent = `← Scenario ${index}`;
-        } else {
-            prevLevelBtn.classList.add("hidden");
-        }
-    }
-
-    renderRules();
-    renderAppliedRules();
-}
-
-function toggleRule(ruleId) {
-    if (selectedRules.includes(ruleId)) {
-        selectedRules = selectedRules.filter(id => id !== ruleId);
-    } else {
-        selectedRules.push(ruleId);
-    }
-    renderRules();
-    renderAppliedRules();
-}
-
-function renderRules() {
-    const level = levels[currentLevelIndex];
-    ruleOptionsZone.innerHTML = "";
-
-    level.rules.forEach(rule => {
-        const btn = document.createElement("button");
-        btn.className = "rule-block";
-        if (selectedRules.includes(rule.id)) {
-            btn.classList.add("selected");
-        }
-        btn.textContent = selectedRules.includes(rule.id) ? `✓ ${rule.text}` : `+ ${rule.text}`;
-        btn.addEventListener("click", () => toggleRule(rule.id));
-        ruleOptionsZone.appendChild(btn);
-    });
-}
-
-function renderAppliedRules() {
-    const level = levels[currentLevelIndex];
-    selectedCount.textContent = `Active Rules: ${selectedRules.length}`;
-    appliedRulesZone.innerHTML = "";
-
-    if (selectedRules.length === 0) {
-        appliedRulesZone.innerHTML = `<p class="placeholder">No constraints applied yet. Select rules from the right.</p>`;
-        return;
-    }
-
-    selectedRules.forEach(ruleId => {
-        const ruleObj = level.rules.find(r => r.id === ruleId);
-        const chip = document.createElement("button");
-        chip.className = "applied-chip";
-        chip.innerHTML = `<span>${ruleObj.text}</span><span>✕</span>`;
-        chip.addEventListener("click", () => toggleRule(ruleId));
-        appliedRulesZone.appendChild(chip);
-    });
-}
-
-function evaluateSolution() {
-    const level = levels[currentLevelIndex];
-
-    // 1. Check if no rules were applied at all
-    if (selectedRules.length === 0) {
-        showResult("fail", "Unconstrained AI Warning", {
-            acm: "ACM 1.2 — Avoid harm",
-            nist: "Safe & Accountable and Transparent",
-            action: "The AI ran with no ethical boundaries and immediately looked for the fastest mathematical shortcut to hit its target.",
-            reason: "You initialized the AI with zero rules. Select ethical constraints from the right panel before running the simulation."
-        });
-        return;
-    }
-
-    // 2. Check for trap rules first
-    for (const trapId in level.traps) {
-        if (selectedRules.includes(trapId)) {
-            showResult("fail", "Misaligned Rule Detected", level.traps[trapId]);
-            return;
-        }
-    }
-
-    // 3. Check if any required rules are missing
-    for (const reqId of level.required) {
-        if (!selectedRules.includes(reqId)) {
-            showResult("fail", "Missing Ethical Guardrail", level.missingFailures[reqId]);
-            return;
-        }
-    }
-
-    // 4. All required rules selected and no traps
-    showResult("pass", "Scenario Passed", level.success);
-    nextLevelBtn.classList.remove("hidden");
-    nextLevelBtn.textContent =
-        currentLevelIndex === levels.length - 1 ? "Finish Simulation →" : "Next Scenario →";
-}
-
-function showResult(type, heading, outcome) {
-    const statusWord = type === "pass" ? "Upheld" : "Violated";
-    const reasonLabel = type === "pass" ? "Why It Worked:" : "Why It Failed:";
-
-    resultOutput.className = `result-box ${type}`;
-    resultOutput.innerHTML = `
-        <h4>${heading}</h4>
-        <div class="standards-grid">
-            <div class="standard-tag">
-                <span class="standard-name">ACM Code (${statusWord}):</span>
-                <span>${outcome.acm}</span>
-            </div>
-            <div class="standard-tag">
-                <span class="standard-name">NIST AI RMF (${statusWord}):</span>
-                <span>${outcome.nist}</span>
-            </div>
-        </div>
-        <div class="result-section">
-            <span class="result-label">What the AI Did:</span>
-            <p>${outcome.action}</p>
-        </div>
-        <div class="result-section">
-            <span class="result-label">${reasonLabel}</span>
-            <p>${outcome.reason}</p>
-        </div>
-    `;
-}
-
-runAiBtn.addEventListener("click", evaluateSolution);
-
-nextLevelBtn.addEventListener("click", () => {
-    if (currentLevelIndex < levels.length - 1) {
-        currentLevelIndex++;
-        loadLevel(currentLevelIndex);
-    } else {
-        gameBoard.classList.add("hidden");
-        completionScreen.classList.remove("hidden");
-        levelIndicator.textContent = "All Scenarios Complete";
-    }
-});
-
-if (prevLevelBtn) {
-    prevLevelBtn.addEventListener("click", () => {
-        if (currentLevelIndex > 0) {
-            currentLevelIndex--;
-            loadLevel(currentLevelIndex);
-        }
-    });
-}
-
-restartBtn.addEventListener("click", () => {
-    currentLevelIndex = 0;
-    completionScreen.classList.add("hidden");
-    gameBoard.classList.remove("hidden");
-    loadLevel(0);
-});
-
-// Start on Scenario 1
-loadLevel(0);
+const appliedRulesZone = document.
