@@ -914,7 +914,7 @@ a:focus-visible {
 /* Floating Side Guide Box */
 .side-guide-btn {
     position: fixed;
-    right: 18px;
+    left: calc(50% + 590px);
     top: 50%;
     transform: translateY(-50%);
     z-index: 900;
@@ -1120,8 +1120,9 @@ a:focus-visible {
 }
 
 /* Responsive & Mobile Tap Targets */
-@media (max-width: 1480px) {
+@media (max-width: 1540px) {
     .side-guide-btn {
+        left: auto;
         top: auto;
         bottom: 18px;
         right: 16px;
