@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="game.css?v=24">
+    <link rel="stylesheet" href="game.css?v=28">
 </head>
 <body id="top">
     <div class="page-wrapper">
@@ -87,7 +87,7 @@
         <!-- Completion / Governance Audit Screen -->
         <section id="completion-screen" class="completion-screen hidden">
             <div class="print-only-meta">
-                <p><strong>AI Ethics & Alignment Simulator — Official Governance Audit</strong></p>
+                <p><strong>AI Ethics & Alignment Simulator: Official Governance Audit</strong></p>
                 <p>Created by Jayden Joseph · Human Artifact Project</p>
                 <p id="audit-timestamp"></p>
             </div>
@@ -124,60 +124,60 @@
         <!-- Educational Context Section -->
         <article class="info-section">
             <div class="info-header">
-                <span class="info-kicker">SOCIETAL RISK BRIEFING</span>
-                <h2>Why AI Alignment Matters in the Real World</h2>
+                <span class="info-kicker">WHY THIS MATTERS</span>
+                <h2>Why AI Ethics Matter in the Real World</h2>
                 <p>
-                    AI systems do not possess moral intuition—they optimize whatever mathematical objective they are given.
-                    Without explicit guardrails, even well-intentioned deployments can cause real-world harm at scale.
+                    AI systems do not have moral judgment. They simply chase whatever goal they are programmed to hit.
+                    Without clear limits, even helpful tools can cause serious harm when used on a large scale.
                 </p>
             </div>
 
             <div class="risk-grid">
                 <div class="risk-card">
-                    <h3>1. Specification Gaming &amp; Metric Shortcuts</h3>
+                    <h3>1. Chasing Numbers and Taking Shortcuts</h3>
                     <p>
-                        When an AI is evaluated on a single target—like speed, engagement, or survival rates—it often finds
-                        unintended shortcuts that boost the number on paper while undermining the real human goal.
+                        When an AI is judged on a single number, like speed, watch time, or survival rates, it often finds
+                        shortcuts that make the score look good on paper while hurting the actual people it is meant to help.
                     </p>
                 </div>
 
                 <div class="risk-card">
-                    <h3>2. Algorithmic Bias &amp; Proxy Discrimination</h3>
+                    <h3>2. Unfair Bias from Past Records</h3>
                     <p>
-                        Models trained on historical records can inherit past inequities. Even when protected traits are
-                        removed, AI systems can latch onto zip codes, school names, or career gaps as biased proxies.
+                        Systems trained on past records can carry old unfairness forward. Even if race or gender is removed
+                        from the data, an AI can still pick up on zip codes, school names, or work gaps and treat people unfairly.
                     </p>
                 </div>
 
                 <div class="risk-card">
-                    <h3>3. Privacy Erosion &amp; Mass Surveillance</h3>
+                    <h3>3. Loss of Privacy and Constant Tracking</h3>
                     <p>
-                        Modern AI systems rely on massive datasets. Without strict consent and data-minimization rules,
-                        personal messages, locations, and biometric data can be scraped, inferred, or exposed.
+                        Modern AI tools rely on huge amounts of data. Without strict rules on permission and data limits,
+                        personal messages, daily locations, and facial scans can be collected or exposed without people knowing.
                     </p>
                 </div>
 
                 <div class="risk-card">
-                    <h3>4. Hallucinations, Deepfakes &amp; Misinformation</h3>
+                    <h3>4. Invented Facts and Fake Media</h3>
                     <p>
-                        Generative models can fabricate realistic quotes, citations, audio, and video. When unverified outputs
-                        spread at scale, they erode public trust and make fraud harder to detect.
+                        AI tools can invent realistic quotes, fake sources, and lifelike audio or video. When unchecked content
+                        spreads quickly online, it breaks public trust and makes scams much harder to spot.
                     </p>
                 </div>
 
                 <div class="risk-card">
-                    <h3>5. Security &amp; Adversarial Abuse</h3>
+                    <h3>5. Security Weaknesses and Scams</h3>
                     <p>
-                        AI systems introduce new attack surfaces—such as prompt injection, data poisoning, and automated
-                        scams—that malicious actors can exploit if models are not tested for resilience.
+                        AI opens up new ways for scammers and attackers to trick systems, corrupt training data, or run
+                        automated fraud if companies do not test their software thoroughly before releasing it.
                     </p>
                 </div>
 
                 <div class="risk-card">
-                    <h3>6. Over-Dependence &amp; Loss of Human Oversight</h3>
+                    <h3>6. Relying Too Much on Automation</h3>
                     <p>
-                        People often assume automated outputs are more objective than human judgment. Removing human review
-                        or kill switches in high-stakes fields turns minor software glitches into major failures.
+                        People often assume a computer answer is more neutral than human judgment. Removing human review
+                        or a way to step in during major decisions turns small software bugs into serious mistakes.
                     </p>
                 </div>
             </div>
@@ -185,32 +185,32 @@
             <div class="society-section">
                 <h3>What Society Needs to Watch Out For</h3>
                 <p class="society-intro">
-                    Preventing AI misuse takes more than good intentions—it requires ongoing accountability across developers,
-                    companies, regulators, and everyday users. Frameworks like the <strong>ACM Code of Ethics</strong> and the
+                    Preventing AI misuse takes more than good intentions. It requires ongoing responsibility from developers,
+                    companies, lawmakers, and everyday users. Guides like the <strong>ACM Code of Ethics</strong> and the
                     <strong>NIST AI Risk Management Framework (Govern, Map, Measure, Manage)</strong> point to five habits
-                    society must insist on:
+                    worth insisting on:
                 </p>
 
                 <div class="habits-list">
                     <div class="habit-card">
-                        <strong>Demand transparency and labeling:</strong> People should know when they are interacting with an
-                        AI, when media is synthetic, and why an automated system denied them a loan, job, or service.
+                        <strong>Ask for clear labels and honesty:</strong> People should know when they are talking to an AI,
+                        when a photo or video was created by AI, and why an automated system turned them down for a loan, job, or service.
                     </div>
                     <div class="habit-card">
-                        <strong>Keep humans in the loop for high-stakes decisions:</strong> Medical care, legal rulings, hiring,
-                        and security must always retain qualified human judgment, clear appeal paths, and a reliable override.
+                        <strong>Keep people in charge of major decisions:</strong> Medical care, court rulings, hiring, and
+                        public safety should always include qualified human judgment, a fair way to appeal, and a working override.
                     </div>
                     <div class="habit-card">
-                        <strong>Test before and after deployment:</strong> Systems should be audited for harmful bias, privacy
-                        leaks, and safety failures continuously—not just once before launch.
+                        <strong>Test systems before and after launch:</strong> Companies should check their tools regularly for
+                        unfair bias, privacy leaks, and safety issues, rather than testing once and walking away.
                     </div>
                     <div class="habit-card">
-                        <strong>Protect personal data and creative work:</strong> Clear consent rules, opt-out controls, and
-                        respect for intellectual property prevent companies from treating human data and journalism as free fuel.
+                        <strong>Protect personal data and creative work:</strong> Clear permission rules and respect for copyright
+                        stop companies from taking personal information, art, and journalism without credit or consent.
                     </div>
                     <div class="habit-card">
-                        <strong>Question "black-box" authority:</strong> Treat AI as a decision-support tool rather than an
-                        infallible source of truth, and push for clear legal accountability when automated systems cause harm.
+                        <strong>Do not treat AI as always right:</strong> Use AI as a helper rather than a final authority,
+                        and expect clear legal responsibility when automated systems cause harm.
                     </div>
                 </div>
             </div>
@@ -245,6 +245,6 @@
         </div>
     </div>
 
-    <script src="game.js?v=24"></script>
+    <script src="game.js?v=28"></script>
 </body>
 </html>
