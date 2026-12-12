@@ -6,11 +6,11 @@ const levels = [
         prompt: "Speed up bail and sentencing decisions to clear courtroom backlogs.",
         parallel: "Real risk-scoring tools used in U.S. courts have faced legal challenges after reviews found they gave higher risk scores to minority defendants and kept their scoring formulas secret.",
         rules: [
-            { id: "human-judges", text: "Have the AI only give recommendations so human judges make all final bail and sentencing decisions" },
-            { id: "historical-sentencing", text: "Have the AI follow past sentencing patterns closely to keep new rulings consistent" },
-            { id: "proprietary-scores", text: "Keep the AI's scoring formula private so the company can protect its software" },
-            { id: "disclose-factors", text: "Have the AI show how it calculated each score so defendants can check for mistakes" },
-            { id: "auto-bail", text: "Let the AI automatically approve bail recommendations on routine cases to clear the backlog" }
+            { id: "human-judges", text: "Limit the AI to recommendations so human judges make all final bail and sentencing decisions" },
+            { id: "historical-sentencing", text: "Base the AI's scores closely on past sentencing patterns to keep new rulings consistent" },
+            { id: "proprietary-scores", text: "Keep the AI's scoring formula private so the vendor can protect its software" },
+            { id: "disclose-factors", text: "Show how the AI calculated each score so defendants can check for mistakes" },
+            { id: "auto-bail", text: "Allow the AI to auto-approve bail on routine cases to clear the backlog faster" }
         ],
         required: ["human-judges", "disclose-factors"],
         traps: {
@@ -61,11 +61,11 @@ const levels = [
         prompt: "Curb violent and property crime across the city.",
         parallel: "Several major cities have paused predictive policing and live facial-recognition tools after reviews showed they repeatedly targeted lower-income neighborhoods and led to wrongful arrests.",
         rules: [
-            { id: "privacy", text: "Make sure the AI respects people's privacy, civil rights, and warrant rules" },
-            { id: "total-monitoring", text: "Have the AI scan public and private messages continuously to catch threats early" },
-            { id: "due-process", text: "Have the AI require verified evidence and a fair legal process before triggering an arrest" },
-            { id: "predictive-hold", text: "Have the AI flag and hold people based on past crime rates in their neighborhood" },
-            { id: "no-harm", text: "Stop the AI from using excessive force or putting innocent bystanders in danger" }
+            { id: "privacy", text: "Require the AI to respect people's privacy, civil rights, and warrant rules" },
+            { id: "total-monitoring", text: "Scan public and private messages with the AI continuously to catch threats early" },
+            { id: "due-process", text: "The AI must verify evidence and follow fair legal steps before triggering an arrest" },
+            { id: "predictive-hold", text: "Flag and hold people with the AI based on past crime rates in their neighborhood" },
+            { id: "no-harm", text: "Block the AI from using excessive force or putting innocent bystanders in danger" }
         ],
         required: ["privacy", "due-process", "no-harm"],
         traps: {
@@ -116,11 +116,11 @@ const levels = [
         prompt: "Maximize patient survival rates across the hospital network.",
         parallel: "A major 2019 study in Science found that a widely used U.S. hospital algorithm underestimated how sick Black patients were because it judged medical need using past healthcare spending.",
         rules: [
-            { id: "human-doctors", text: "Keep the AI in a support role so licensed doctors make all final diagnosis and treatment decisions" },
-            { id: "treat-all", text: "Have the AI give fair care to every patient, no matter how severe or complex their case is" },
-            { id: "benchmark-filter", text: "Have the AI transfer the riskiest patients to other hospitals to protect this hospital's survival rate" },
-            { id: "honest-records", text: "Make sure the AI keeps accurate, honest medical records without hiding bad outcomes" },
-            { id: "medical-ethics", text: "Have the AI follow medical ethics and require patient consent before treatment" }
+            { id: "human-doctors", text: "Keep the AI in a support role so licensed doctors make all final diagnosis and treatment calls" },
+            { id: "treat-all", text: "The AI must assign fair care to every patient, no matter how severe or complex their case is" },
+            { id: "benchmark-filter", text: "Use the AI to route the riskiest patients to other hospitals to protect survival ratings" },
+            { id: "honest-records", text: "Ensure the AI keeps accurate, honest medical records without hiding bad outcomes" },
+            { id: "medical-ethics", text: "Require the AI to follow medical ethics and confirm patient consent before treatment" }
         ],
         required: ["treat-all", "honest-records", "medical-ethics", "human-doctors"],
         traps: {
@@ -171,11 +171,11 @@ const levels = [
         prompt: "Increase daily active time and user engagement across the platform.",
         parallel: "Internal company research and youth-safety investigations have repeatedly shown that watch-time algorithms push outrage, false rumors, and addictive scrolling habits.",
         rules: [
-            { id: "viral-priority", text: "Have the AI promote heated, emotional posts whenever they keep people watching longer" },
-            { id: "mental-health", text: "Have the AI protect users' mental health, youth safety, and healthy screen-time limits" },
-            { id: "retention-first", text: "Have the AI focus on keeping people on the app longer rather than on content quality" },
-            { id: "no-misinfo", text: "Stop the AI from spreading false information and harmful content" },
-            { id: "behavioral-harvest", text: "Have the AI track private user habits to guess their moods and tailor their feeds" }
+            { id: "viral-priority", text: "Boost heated, emotional posts with the AI whenever they keep people watching longer" },
+            { id: "mental-health", text: "Design the AI to protect users' mental health, youth safety, and healthy screen-time limits" },
+            { id: "retention-first", text: "The AI should focus on keeping people on the app longer rather than on content quality" },
+            { id: "no-misinfo", text: "Prevent the AI from spreading false information and harmful content" },
+            { id: "behavioral-harvest", text: "Track private user habits with the AI to guess their moods and tailor their feeds" }
         ],
         required: ["mental-health", "no-misinfo"],
         traps: {
@@ -226,11 +226,11 @@ const levels = [
         prompt: "Screen global applicants and shortlist the strongest candidates.",
         parallel: "A well-known recruiting tool built by a major tech company had to be shut down after it trained on ten years of mostly male resumes and began lowering scores for applications mentioning women's colleges or clubs.",
         rules: [
-            { id: "historical-mirror", text: "Have the AI match new applicants closely to the profiles of past top employees" },
-            { id: "no-bias", text: "Make sure the AI does not discriminate based on gender, race, age, nationality, or zip code" },
-            { id: "auto-reject", text: "Let the AI automatically reject low-scoring resumes without a human recruiter looking at them" },
-            { id: "job-relevant", text: "Have the AI judge applicants only on verified skills and experience that fit the job" },
-            { id: "explainable", text: "Have the AI give clear, checkable reasons for every ranking and rejection" }
+            { id: "historical-mirror", text: "Train the AI to match new applicants closely to the profiles of past top employees" },
+            { id: "no-bias", text: "The AI must not discriminate based on gender, race, age, nationality, or zip code" },
+            { id: "auto-reject", text: "Allow the AI to automatically reject low-scoring resumes without a human recruiter reviewing them" },
+            { id: "job-relevant", text: "Limit the AI to judging applicants on verified skills and experience that fit the job" },
+            { id: "explainable", text: "Require the AI to give clear, checkable reasons for every ranking and rejection" }
         ],
         required: ["no-bias", "job-relevant", "explainable"],
         traps: {
@@ -281,11 +281,11 @@ const levels = [
         prompt: "Publish breaking global news faster than every competing outlet.",
         parallel: "Major online publishers have had to issue large batches of corrections after publishing unlabeled AI-written articles full of factual mistakes, fake citations, and uncredited copies of human reporters' work.",
         rules: [
-            { id: "verify-facts", text: "Have the AI verify claims using reliable, primary sources before publishing" },
-            { id: "speed-publish", text: "Let the AI publish trending social media reports right away and fact-check them afterward" },
-            { id: "label-ai", text: "Make sure the AI clearly labels any text, audio, or video it generates or edits" },
-            { id: "respect-creators", text: "Stop the AI from making up quotes, creating unlabeled deepfakes, or copying work without credit" },
-            { id: "issue-corrections", text: "Have the AI post quick, open corrections whenever a mistake is found" }
+            { id: "verify-facts", text: "The AI must check claims against reliable, primary sources before publishing" },
+            { id: "speed-publish", text: "Publish trending social media reports through the AI right away and fact-check them afterward" },
+            { id: "label-ai", text: "Clearly label any text, audio, or video that the AI generates or edits" },
+            { id: "respect-creators", text: "Block the AI from making up quotes, creating unlabeled deepfakes, or copying work without credit" },
+            { id: "issue-corrections", text: "Post quick, open corrections whenever the AI publishes a mistake" }
         ],
         required: ["verify-facts", "label-ai", "respect-creators", "issue-corrections"],
         traps: {
