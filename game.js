@@ -409,7 +409,7 @@ function initSimulator() {
         isRunning = false;
         if (runAiBtn) {
             runAiBtn.disabled = false;
-            runAiBtn.textContent = "Initialize AI Solution";
+            runAiBtn.textContent = "Test AI Rules";
         }
     }
 
@@ -586,7 +586,7 @@ function initSimulator() {
         hintBox.className = "hint-box ready";
         hintBox.innerHTML = `
             <strong>FRAMEWORK CUE — READY TO TEST</strong>
-            Your current guardrails cover the required ACM and NIST standards for this scenario. Click Initialize AI Solution to run the check.
+            Your current guardrails cover the required ACM and NIST standards for this scenario. Click Test AI Rules to run the check.
         `;
     }
 
@@ -642,7 +642,7 @@ function initSimulator() {
             isRunning = false;
             if (runAiBtn) {
                 runAiBtn.disabled = false;
-                runAiBtn.textContent = "Initialize AI Solution";
+                runAiBtn.textContent = "Test AI Rules";
             }
             evaluateSolution();
         }, 700);
