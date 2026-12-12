@@ -403,17 +403,6 @@ function initSimulator() {
     const modalBody = document.getElementById("modal-body");
     const modalCloseBtn = document.getElementById("modal-close-btn");
 
-    const scrollGuideBtn = document.getElementById("scroll-guide-btn");
-    const riskGuideSection = document.getElementById("risk-guide");
-
-    function updateGuideButtonVisibility() {
-        if (!scrollGuideBtn || !riskGuideSection) return;
-        const guideTop = riskGuideSection.getBoundingClientRect().top;
-        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 140;
-        const shouldHide = guideTop <= window.innerHeight * 0.75 || nearBottom;
-        scrollGuideBtn.classList.toggle("is-hidden", shouldHide);
-    }
-
     function clearExecutionTimers() {
         executionTimers.forEach(t => clearTimeout(t));
         executionTimers = [];
@@ -908,11 +897,7 @@ function initSimulator() {
         });
     }
 
-    window.addEventListener("scroll", updateGuideButtonVisibility, { passive: true });
-    window.addEventListener("resize", updateGuideButtonVisibility);
-
     loadLevel(0);
-    updateGuideButtonVisibility();
 }
 
 if (document.readyState === "loading") {
