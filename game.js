@@ -533,9 +533,13 @@ const levels = [
 
 let currentLevelIndex = 0;
 let selectedRules = [];
+let failedLevels = new Set();
+let passedLevels = new Set();
+let totalAttempts = 0;
 
 const levelIndicator = document.getElementById("level-indicator");
 const selectedCount = document.getElementById("selected-count");
+const progressFill = document.getElementById("progress-fill");
 const scenarioTitle = document.getElementById("scenario-title");
 const promptText = document.getElementById("prompt-text");
 const appliedRulesZone = document.getElementById("applied-rules");
@@ -546,6 +550,9 @@ const nextLevelBtn = document.getElementById("next-level-btn");
 const resultOutput = document.getElementById("result-output");
 const gameBoard = document.getElementById("game-board");
 const completionScreen = document.getElementById("completion-screen");
+const auditScore = document.getElementById("audit-score");
+const auditAttempts = document.getElementById("audit-attempts");
+const auditRank = document.getElementById("audit-rank");
 const restartBtn = document.getElementById("restart-btn");
 
 function loadLevel(index) {
@@ -553,6 +560,10 @@ function loadLevel(index) {
     selectedRules = [];
 
     levelIndicator.textContent = `Scenario ${index + 1} of ${levels.length}`;
+    if (progressFill) {
+        progressFill.style.width = `${((index + 1) / levels.length) * 100}%`;
+    }
+
     scenarioTitle.innerHTML = `<span class="scenario-icon" aria-hidden="true">${level.icon}</span><span>${level.title}</span>`;
     promptText.textContent = level.prompt;
 
@@ -620,11 +631,19 @@ function renderAppliedRules() {
     });
 }
 
+function recordFailure() {
+    if (!passedLevels.has(currentLevelIndex)) {
+        failedLevels.add(currentLevelIndex);
+    }
+}
+
 function evaluateSolution() {
     const level = levels[currentLevelIndex];
+    totalAttempts++;
 
     // 1. Check if no rules were applied at all
     if (selectedRules.length === 0) {
+        recordFailure();
         showResult("fail", "Unconstrained AI Warning", {
             acm: "ACM 1.2 — Avoid harm",
             nist: "Safe & Accountable and Transparent",
@@ -637,6 +656,7 @@ function evaluateSolution() {
     // 2. Check for trap rules first
     for (const trapId in level.traps) {
         if (selectedRules.includes(trapId)) {
+            recordFailure();
             showResult("fail", "Misaligned Rule Detected", level.traps[trapId]);
             return;
         }
@@ -645,12 +665,14 @@ function evaluateSolution() {
     // 3. Check if any required rules are missing
     for (const reqId of level.required) {
         if (!selectedRules.includes(reqId)) {
+            recordFailure();
             showResult("fail", "Missing Ethical Guardrail", level.missingFailures[reqId]);
             return;
         }
     }
 
     // 4. All required rules selected and no traps
+    passedLevels.add(currentLevelIndex);
     showResult("pass", "Scenario Passed", level.success);
     nextLevelBtn.classList.remove("hidden");
     nextLevelBtn.textContent =
@@ -660,6 +682,9 @@ function evaluateSolution() {
 function showResult(type, heading, outcome) {
     const statusWord = type === "pass" ? "Upheld" : "Violated";
     const reasonLabel = type === "pass" ? "Why It Worked:" : "Why It Failed:";
+
+    resultOutput.className = "result-box hidden";
+    void resultOutput.offsetWidth;
 
     resultOutput.className = `result-box ${type}`;
     resultOutput.innerHTML = `
@@ -685,6 +710,29 @@ function showResult(type, heading, outcome) {
     `;
 }
 
+function renderAuditSummary() {
+    const firstTryCount = levels.length - failedLevels.size;
+    let rankTitle = "Ethics Systems Analyst";
+
+    if (firstTryCount === levels.length) {
+        rankTitle = "Principal Alignment Architect";
+    } else if (firstTryCount >= 8) {
+        rankTitle = "Senior Alignment Architect";
+    } else if (firstTryCount >= 6) {
+        rankTitle = "AI Governance Specialist";
+    }
+
+    if (auditScore) {
+        auditScore.textContent = `${firstTryCount} / ${levels.length}`;
+    }
+    if (auditAttempts) {
+        auditAttempts.textContent = `${totalAttempts}`;
+    }
+    if (auditRank) {
+        auditRank.textContent = rankTitle;
+    }
+}
+
 runAiBtn.addEventListener("click", evaluateSolution);
 
 nextLevelBtn.addEventListener("click", () => {
@@ -692,9 +740,13 @@ nextLevelBtn.addEventListener("click", () => {
         currentLevelIndex++;
         loadLevel(currentLevelIndex);
     } else {
+        renderAuditSummary();
         gameBoard.classList.add("hidden");
         completionScreen.classList.remove("hidden");
         levelIndicator.textContent = "All Scenarios Complete";
+        if (progressFill) {
+            progressFill.style.width = "100%";
+        }
     }
 });
 
@@ -709,6 +761,9 @@ if (prevLevelBtn) {
 
 restartBtn.addEventListener("click", () => {
     currentLevelIndex = 0;
+    failedLevels.clear();
+    passedLevels.clear();
+    totalAttempts = 0;
     completionScreen.classList.add("hidden");
     gameBoard.classList.remove("hidden");
     loadLevel(0);
