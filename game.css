@@ -4,6 +4,10 @@
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: #060d1f;
@@ -15,6 +19,8 @@ body {
     background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     color: #e2e8f0;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     line-height: 1.6;
 }
 
@@ -24,7 +30,7 @@ header {
     background: linear-gradient(90deg, rgba(10, 22, 50, 0.95), rgba(15, 36, 84, 0.92), rgba(10, 22, 50, 0.95));
     border-bottom: 2px solid rgba(56, 189, 248, 0.45);
     box-shadow: 0 4px 25px rgba(14, 165, 233, 0.2);
-    padding: 36px 40px;
+    padding: 36px 40px 32px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -34,7 +40,7 @@ header {
 }
 
 .header-title {
-    max-width: 760px;
+    max-width: 780px;
     margin: 0 auto;
 }
 
@@ -51,6 +57,26 @@ header {
     font-size: 1.05rem;
     color: #93c5fd;
     margin-top: 8px;
+}
+
+.header-badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.framework-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #bae6fd;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 999px;
+    padding: 4px 13px;
 }
 
 .back-btn {
@@ -94,7 +120,7 @@ header .back-btn:hover {
     header .back-btn {
         position: static;
         transform: none;
-        margin-top: 6px;
+        margin-bottom: 4px;
     }
 
     header .back-btn:hover {
@@ -104,6 +130,8 @@ header .back-btn:hover {
 
 /* Layout Container */
 .container {
+    flex: 1;
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     padding: 28px 24px 64px;
@@ -127,17 +155,36 @@ header .back-btn:hover {
 }
 
 .status-bar {
+    background: rgba(12, 24, 48, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.14);
+}
+
+.status-bar-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(12, 24, 48, 0.78);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    border-radius: 10px;
     padding: 12px 20px;
-    margin-bottom: 24px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.95rem;
     color: #38bdf8;
+}
+
+.progress-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(56, 189, 248, 0.14);
+}
+
+.progress-fill {
+    height: 100%;
+    width: 10%;
+    background: linear-gradient(90deg, #38bdf8, #60a5fa, #a78bfa);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+    transition: width 0.35s ease;
 }
 
 /* Game Grid & Panels */
@@ -156,10 +203,12 @@ header .back-btn:hover {
 
 .panel {
     background: rgba(15, 25, 48, 0.78);
-    border: 1px solid rgba(56, 189, 248, 0.28);
+    border: 1px solid rgba(56, 189, 248, 0.3);
     border-radius: 14px;
     padding: 28px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    box-shadow:
+        0 12px 34px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(125, 211, 252, 0.22);
     backdrop-filter: blur(10px);
 }
 
@@ -373,12 +422,24 @@ header .back-btn:hover {
     filter: brightness(1.08);
 }
 
-/* Result Box */
+/* Result Box & Entrance Animation */
+@keyframes resultReveal {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .result-box {
     margin-top: 22px;
     border-radius: 12px;
     padding: 20px;
     border: 1px solid transparent;
+    animation: resultReveal 0.26s ease-out;
 }
 
 .result-box.pass {
@@ -443,10 +504,11 @@ header .back-btn:hover {
     color: #cbd5e1;
 }
 
-/* Completion Screen */
+/* Completion Screen & Audit Summary */
 .completion-card {
     text-align: center;
     padding: 44px 36px;
+    animation: resultReveal 0.3s ease-out;
 }
 
 .completion-card h2 {
@@ -460,9 +522,54 @@ header .back-btn:hover {
 
 .completion-lead {
     max-width: 700px;
-    margin: 0 auto 24px;
+    margin: 0 auto 28px;
     color: #cbd5e1;
     font-size: 1.04rem;
+}
+
+.audit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto 26px;
+}
+
+@media (max-width: 720px) {
+    .audit-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.audit-stat {
+    background: rgba(6, 13, 31, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 12px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.audit-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.audit-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.audit-value.rank-highlight {
+    font-size: 1.02rem;
+    color: #38bdf8;
+    line-height: 1.35;
 }
 
 .takeaway-box {
@@ -612,6 +719,71 @@ header .back-btn:hover {
 
 .watch-list strong {
     color: #93c5fd;
+}
+
+/* Official Footer */
+.site-footer {
+    background: rgba(8, 16, 36, 0.92);
+    border-top: 1px solid rgba(56, 189, 248, 0.22);
+    padding: 24px;
+    margin-top: auto;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.88rem;
+    color: #94a3b8;
+}
+
+.footer-meta strong {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.92rem;
+    color: #e2e8f0;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+}
+
+.footer-links a {
+    color: #93c5fd;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+    color: #38bdf8;
+    text-decoration: underline;
+}
+
+.footer-top-link {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: #e0f2fe !important;
+}
+
+.footer-top-link:hover {
+    background: rgba(56, 189, 248, 0.22);
+    text-decoration: none !important;
 }
 
 /* Utility */
