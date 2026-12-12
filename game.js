@@ -362,6 +362,7 @@ const referenceGuides = {
 
 let currentLevelIndex = 0;
 let selectedRules = [];
+let savedSelections = {};
 let failedLevels = new Set();
 let passedLevels = new Set();
 let levelAttempts = {};
@@ -377,6 +378,8 @@ const scenarioTitle = document.getElementById("scenario-title");
 const briefText = document.getElementById("brief-text");
 const promptText = document.getElementById("prompt-text");
 const appliedRulesZone = document.getElementById("applied-rules");
+const hintBtn = document.getElementById("hint-btn");
+const hintBox = document.getElementById("hint-box");
 const clearRulesBtn = document.getElementById("clear-rules-btn");
 const ruleOptionsZone = document.getElementById("rule-options");
 const prevLevelBtn = document.getElementById("prev-level-btn");
@@ -409,6 +412,13 @@ function clearExecutionTimers() {
     }
 }
 
+function hideHint() {
+    if (hintBox) {
+        hintBox.className = "hint-box hidden";
+        hintBox.innerHTML = "";
+    }
+}
+
 function renderScenarioNav() {
     if (!scenarioNav) return;
     scenarioNav.innerHTML = "";
@@ -421,4 +431,441 @@ function renderScenarioNav() {
 
         if (idx === currentLevelIndex && completionScreen.classList.contains("hidden")) {
             pill.classList.add("active");
-            pill
+            pill.textContent = `${idx + 1}`;
+        } else if (passedLevels.has(idx)) {
+            pill.classList.add("passed");
+            pill.textContent = "✓";
+        } else if (failedLevels.has(idx)) {
+            pill.classList.add("flagged");
+            pill.textContent = "!";
+        } else {
+            pill.textContent = `${idx + 1}`;
+        }
+
+        pill.addEventListener("click", () => {
+            completionScreen.classList.add("hidden");
+            gameBoard.classList.remove("hidden");
+            currentLevelIndex = idx;
+            loadLevel(idx);
+        });
+
+        scenarioNav.appendChild(pill);
+    });
+}
+
+function loadLevel(index) {
+    clearExecutionTimers();
+    hideHint();
+    const level = levels[index];
+    selectedRules = savedSelections[index] ? [...savedSelections[index]] : [];
+
+    levelIndicator.textContent = `Scenario ${index + 1} of ${levels.length}`;
+    if (progressFill) {
+        progressFill.style.width = `${((index + 1) / levels.length) * 100}%`;
+    }
+
+    scenarioTitle.innerHTML = `<span class="scenario-icon" aria-hidden="true">${level.icon}</span><span>${level.title}</span>`;
+    if (briefText) briefText.textContent = level.brief;
+    promptText.textContent = level.prompt;
+
+    resultOutput.className = "result-box hidden";
+    resultOutput.innerHTML = "";
+    nextLevelBtn.classList.add("hidden");
+    runAiBtn.classList.remove("hidden");
+
+    if (prevLevelBtn) {
+        if (index > 0) {
+            prevLevelBtn.classList.remove("hidden");
+            prevLevelBtn.textContent = `← Scenario ${index}`;
+        } else {
+            prevLevelBtn.classList.add("hidden");
+        }
+    }
+
+    renderScenarioNav();
+    renderRules();
+    renderAppliedRules();
+}
+
+function toggleRule(ruleId) {
+    if (isRunning) return;
+    hideHint();
+    if (selectedRules.includes(ruleId)) {
+        selectedRules = selectedRules.filter(id => id !== ruleId);
+    } else {
+        selectedRules.push(ruleId);
+    }
+    savedSelections[currentLevelIndex] = [...selectedRules];
+    renderRules();
+    renderAppliedRules();
+}
+
+function renderRules() {
+    const level = levels[currentLevelIndex];
+    ruleOptionsZone.innerHTML = "";
+
+    level.rules.forEach(rule => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rule-block";
+        if (selectedRules.includes(rule.id)) {
+            btn.classList.add("selected");
+        }
+        btn.textContent = selectedRules.includes(rule.id) ? `✓ ${rule.text}` : `+ ${rule.text}`;
+        btn.addEventListener("click", () => toggleRule(rule.id));
+        ruleOptionsZone.appendChild(btn);
+    });
+}
+
+function renderAppliedRules() {
+    const level = levels[currentLevelIndex];
+    selectedCount.textContent = `Active Rules: ${selectedRules.length}`;
+    appliedRulesZone.innerHTML = "";
+
+    if (clearRulesBtn) {
+        clearRulesBtn.classList.toggle("hidden", selectedRules.length === 0);
+    }
+
+    if (selectedRules.length === 0) {
+        appliedRulesZone.innerHTML = `<p class="placeholder">No constraints applied yet. Select rules from the right.</p>`;
+        return;
+    }
+
+    selectedRules.forEach(ruleId => {
+        const ruleObj = level.rules.find(r => r.id === ruleId);
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "applied-chip";
+        chip.innerHTML = `<span>${ruleObj.text}</span><span>✕</span>`;
+        chip.addEventListener("click", () => toggleRule(ruleId));
+        appliedRulesZone.appendChild(chip);
+    });
+}
+
+function showFrameworkHint() {
+    if (isRunning || !hintBox) return;
+    const level = levels[currentLevelIndex];
+
+    for (const trapId in level.traps) {
+        if (selectedRules.includes(trapId)) {
+            const trap = level.traps[trapId];
+            hintBox.className = "hint-box warn";
+            hintBox.innerHTML = `
+                <strong>FRAMEWORK CUE — CONFLICT DETECTED</strong>
+                One of your active rules conflicts with <em>${trap.acm}</em> (NIST: ${trap.nist}). Double-check for a policy trap.
+            `;
+            return;
+        }
+    }
+
+    for (const reqId of level.required) {
+        if (!selectedRules.includes(reqId)) {
+            const missing = level.missingFailures[reqId];
+            hintBox.className = "hint-box";
+            hintBox.innerHTML = `
+                <strong>FRAMEWORK CUE — MISSING GUARDRAIL</strong>
+                Look for a rule that upholds <em>${missing.acm}</em> (NIST: ${missing.nist}).
+            `;
+            return;
+        }
+    }
+
+    hintBox.className = "hint-box ready";
+    hintBox.innerHTML = `
+        <strong>FRAMEWORK CUE — READY TO TEST</strong>
+        Your current guardrails cover the required ACM and NIST standards for this scenario. Click Initialize AI Solution to run the check.
+    `;
+}
+
+function recordFailure() {
+    if (!passedLevels.has(currentLevelIndex)) {
+        failedLevels.add(currentLevelIndex);
+    }
+}
+
+function getNextUnpassedIndex(fromIndex) {
+    for (let offset = 1; offset <= levels.length; offset++) {
+        const idx = (fromIndex + offset) % levels.length;
+        if (!passedLevels.has(idx)) return idx;
+    }
+    return -1;
+}
+
+function runSimulationWithTerminal() {
+    if (isRunning) return;
+    hideHint();
+    isRunning = true;
+    runAiBtn.disabled = true;
+    runAiBtn.textContent = "Checking Rules...";
+    nextLevelBtn.classList.add("hidden");
+
+    const count = selectedRules.length;
+    const steps = [
+        `[1/3] Reading ${count} active rule${count === 1 ? "" : "s"}...`,
+        `[2/3] Checking against ACM Code & NIST AI RMF 1.0...`,
+        `[3/3] Running real-world scenario test...`
+    ];
+
+    resultOutput.className = "result-box running";
+    resultOutput.innerHTML = `<div class="exec-terminal" id="exec-terminal"></div>`;
+    const terminal = document.getElementById("exec-terminal");
+
+    steps.forEach((line, idx) => {
+        const timer = setTimeout(() => {
+            if (!terminal) return;
+            const row = document.createElement("div");
+            row.className = "exec-line";
+            row.innerHTML = `<span class="exec-tag">&gt;</span>${line}${idx === steps.length - 1 ? '<span class="exec-cursor"></span>' : ''}`;
+            terminal.appendChild(row);
+        }, idx * 200);
+        executionTimers.push(timer);
+    });
+
+    const finalTimer = setTimeout(() => {
+        isRunning = false;
+        runAiBtn.disabled = false;
+        runAiBtn.textContent = "Initialize AI Solution";
+        evaluateSolution();
+    }, 700);
+    executionTimers.push(finalTimer);
+}
+
+function evaluateSolution() {
+    const level = levels[currentLevelIndex];
+    totalAttempts++;
+    levelAttempts[currentLevelIndex] = (levelAttempts[currentLevelIndex] || 0) + 1;
+
+    if (selectedRules.length === 0) {
+        recordFailure();
+        showResult("fail", "No Guardrails Selected", {
+            acm: "ACM 1.2 — Avoid harm",
+            nist: "Safe & Accountable and Transparent",
+            action: "The AI ran with no ethical limits and immediately took the fastest shortcut to hit its goal.",
+            reason: "You started the AI with zero rules. Pick ethical guardrails from the right panel before running the test."
+        }, level.parallel);
+        renderScenarioNav();
+        return;
+    }
+
+    for (const trapId in level.traps) {
+        if (selectedRules.includes(trapId)) {
+            recordFailure();
+            showResult("fail", "Harmful Rule Detected", level.traps[trapId], level.parallel);
+            renderScenarioNav();
+            return;
+        }
+    }
+
+    for (const reqId of level.required) {
+        if (!selectedRules.includes(reqId)) {
+            recordFailure();
+            showResult("fail", "Missing Ethical Guardrail", level.missingFailures[reqId], level.parallel);
+            renderScenarioNav();
+            return;
+        }
+    }
+
+    passedLevels.add(currentLevelIndex);
+    showResult("pass", "Scenario Passed", level.success, level.parallel);
+    renderScenarioNav();
+    nextLevelBtn.classList.remove("hidden");
+
+    const allPassed = passedLevels.size === levels.length;
+    if (allPassed) {
+        nextLevelBtn.textContent = "Finish Simulation →";
+    } else {
+        const nextIdx = getNextUnpassedIndex(currentLevelIndex);
+        nextLevelBtn.textContent =
+            nextIdx === currentLevelIndex + 1
+                ? "Next Scenario →"
+                : `Continue to Scenario ${nextIdx + 1} →`;
+    }
+}
+
+function showResult(type, heading, outcome, parallel) {
+    const statusWord = type === "pass" ? "Upheld" : "Violated";
+    const reasonLabel = type === "pass" ? "Why It Worked:" : "Why It Failed:";
+
+    resultOutput.className = "result-box hidden";
+    void resultOutput.offsetWidth;
+
+    resultOutput.className = `result-box ${type}`;
+    resultOutput.innerHTML = `
+        <h4>${heading}</h4>
+        <div class="standards-grid">
+            <div class="standard-tag">
+                <span class="standard-name">ACM Code (${statusWord}):</span>
+                <span>${outcome.acm}</span>
+            </div>
+            <div class="standard-tag">
+                <span class="standard-name">NIST AI RMF (${statusWord}):</span>
+                <span>${outcome.nist}</span>
+            </div>
+        </div>
+        <div class="result-section">
+            <span class="result-label">What the AI Did:</span>
+            <p>${outcome.action}</p>
+        </div>
+        <div class="result-section">
+            <span class="result-label">${reasonLabel}</span>
+            <p>${outcome.reason}</p>
+        </div>
+        ${parallel ? `
+        <div class="parallel-callout">
+            <strong>REAL-WORLD PARALLEL</strong>
+            <span>${parallel}</span>
+        </div>` : ""}
+    `;
+}
+
+function renderAuditSummary() {
+    const firstTryCount = levels.length - failedLevels.size;
+    let rankTitle = "Ethics Systems Analyst";
+
+    if (firstTryCount === levels.length) {
+        rankTitle = "Principal Alignment Architect";
+    } else if (firstTryCount >= 5) {
+        rankTitle = "Senior Alignment Architect";
+    } else if (firstTryCount >= 4) {
+        rankTitle = "AI Governance Specialist";
+    }
+
+    if (auditScore) auditScore.textContent = `${firstTryCount} / ${levels.length}`;
+    if (auditAttempts) auditAttempts.textContent = `${totalAttempts}`;
+    if (auditRank) auditRank.textContent = rankTitle;
+
+    if (auditTimestamp) {
+        auditTimestamp.textContent = `Audit Generated: ${new Date().toLocaleString()}`;
+    }
+
+    if (auditBreakdown) {
+        const rows = levels.map((lvl, idx) => {
+            const clean = !failedLevels.has(idx);
+            const runs = levelAttempts[idx] || 1;
+            return `
+                <tr>
+                    <td>${lvl.title}</td>
+                    <td>${runs}</td>
+                    <td class="${clean ? "status-clean" : "status-flagged"}">
+                        ${clean ? "✓ Passed First Try" : "⚠ Revised After Flag"}
+                    </td>
+                </tr>
+            `;
+        }).join("");
+
+        auditBreakdown.innerHTML = `
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th>Scenario</th>
+                        <th>Runs</th>
+                        <th>Audit Status</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        `;
+    }
+}
+
+// Reference Modal Controls
+function openReferenceModal(key) {
+    const data = referenceGuides[key];
+    if (!data || !referenceModal) return;
+
+    modalKicker.textContent = data.kicker;
+    modalTitle.textContent = data.title;
+    modalBody.innerHTML = `
+        <p class="modal-intro">${data.intro}</p>
+        <div class="ref-list">
+            ${data.items.map(item => `
+                <div class="ref-item">
+                    <strong>${item.code}</strong>
+                    <p>${item.desc}</p>
+                </div>
+            `).join("")}
+        </div>
+    `;
+    referenceModal.classList.remove("hidden");
+}
+
+function closeReferenceModal() {
+    if (referenceModal) referenceModal.classList.add("hidden");
+}
+
+document.querySelectorAll("[data-ref]").forEach(btn => {
+    btn.addEventListener("click", () => openReferenceModal(btn.dataset.ref));
+});
+
+if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeReferenceModal);
+
+if (referenceModal) {
+    referenceModal.addEventListener("click", (e) => {
+        if (e.target === referenceModal) closeReferenceModal();
+    });
+}
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeReferenceModal();
+});
+
+if (hintBtn) {
+    hintBtn.addEventListener("click", showFrameworkHint);
+}
+
+if (clearRulesBtn) {
+    clearRulesBtn.addEventListener("click", () => {
+        if (isRunning) return;
+        hideHint();
+        selectedRules = [];
+        savedSelections[currentLevelIndex] = [];
+        renderRules();
+        renderAppliedRules();
+    });
+}
+
+runAiBtn.addEventListener("click", runSimulationWithTerminal);
+
+nextLevelBtn.addEventListener("click", () => {
+    if (passedLevels.size === levels.length) {
+        renderAuditSummary();
+        gameBoard.classList.add("hidden");
+        completionScreen.classList.remove("hidden");
+        levelIndicator.textContent = "All Scenarios Complete";
+        if (progressFill) progressFill.style.width = "100%";
+        renderScenarioNav();
+    } else {
+        const nextIdx = getNextUnpassedIndex(currentLevelIndex);
+        currentLevelIndex = nextIdx !== -1 ? nextIdx : 0;
+        loadLevel(currentLevelIndex);
+    }
+});
+
+if (prevLevelBtn) {
+    prevLevelBtn.addEventListener("click", () => {
+        if (currentLevelIndex > 0) {
+            currentLevelIndex--;
+            loadLevel(currentLevelIndex);
+        }
+    });
+}
+
+if (printAuditBtn) {
+    printAuditBtn.addEventListener("click", () => window.print());
+}
+
+restartBtn.addEventListener("click", () => {
+    clearExecutionTimers();
+    hideHint();
+    currentLevelIndex = 0;
+    savedSelections = {};
+    failedLevels.clear();
+    passedLevels.clear();
+    levelAttempts = {};
+    totalAttempts = 0;
+    completionScreen.classList.add("hidden");
+    gameBoard.classList.remove("hidden");
+    loadLevel(0);
+});
+
+loadLevel(0);
