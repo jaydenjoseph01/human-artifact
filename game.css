@@ -911,6 +911,41 @@ a:focus-visible {
     color: #7dd3fc;
 }
 
+/* Floating Guide Button */
+.side-guide-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 24px;
+    z-index: 900;
+    max-width: 220px;
+    text-align: center;
+    line-height: 1.35;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #e0f2fe;
+    background: rgba(9, 20, 42, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    border-radius: 16px;
+    padding: 10px 14px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 16px rgba(56, 189, 248, 0.22);
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.side-guide-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    background: rgba(14, 34, 68, 0.96);
+    color: #ffffff;
+}
+
+.side-guide-btn.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
 /* Footer */
 .site-footer {
     border-top: 1px solid rgba(56, 189, 248, 0.18);
@@ -1072,6 +1107,16 @@ a:focus-visible {
     }
 }
 
+@media (max-width: 768px) {
+    .side-guide-btn {
+        right: 14px;
+        bottom: 14px;
+        max-width: 185px;
+        padding: 8px 12px;
+        font-size: 0.7rem;
+    }
+}
+
 @media (max-width: 640px) {
     .nav-pill {
         width: 44px;
@@ -1118,7 +1163,8 @@ a:focus-visible {
     .info-section,
     .site-footer,
     .completion-actions,
-    .modal-overlay {
+    .modal-overlay,
+    .side-guide-btn {
         display: none !important;
     }
 
